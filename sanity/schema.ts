@@ -450,6 +450,41 @@ export const homeType = defineType({
       S('copyright', 'Copyright'),
     ]),
 
+    // Páginas legales: cada una se publica en iamastery.store/<ruta>/
+    defineField({
+      name: 'legal', title: 'Páginas legales', type: 'array',
+      description: 'Texto jurídico de iamastery.store. Cambiarlo tiene consecuencias legales: edítalo solo si sabes lo que haces.',
+      of: [defineArrayMember({
+        type: 'object', name: 'legalPage',
+        fields: [
+          S('slug', 'Ruta', { description: 'ej. terminos-y-condiciones. Cambiarla rompe los enlaces existentes.' }),
+          S('title', 'Título de la pestaña'),
+          S('h1', 'Titular'),
+          S('updated', 'Línea de última actualización'),
+          defineField({
+            name: 'blocks', title: 'Bloques', type: 'array',
+            of: [defineArrayMember({
+              type: 'object', name: 'legalBlock',
+              fields: [
+                defineField({
+                  name: 'tag', title: 'Tipo', type: 'string',
+                  options: { list: [
+                    { title: 'Párrafo', value: 'p' },
+                    { title: 'Subtítulo', value: 'h2' },
+                    { title: 'Punto de lista', value: 'li' },
+                  ] },
+                  initialValue: 'p',
+                }),
+                T('text', 'Texto', { rows: 5 }),
+              ],
+              preview: { select: { title: 'text', subtitle: 'tag' } },
+            })],
+          }),
+        ],
+        preview: { select: { title: 'title', subtitle: 'slug' } },
+      })],
+    }),
+
     // Sticky bar móvil
     section('stickyBar', 'Barra fija móvil', [
       S('price', 'Precio'), S('anchorPrice', 'Precio tachado'), S('note', 'Nota'),
