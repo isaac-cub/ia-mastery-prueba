@@ -1,15 +1,9 @@
 ---
 import { sanityClient } from 'sanity:client';
 import Landing from '../components/Landing.astro';
-import b from '../content/landing-b.json';
-// Variante B (centrada en edición): todo sale del doc `home` salvo lo que pisa landing-b.json.
-const home = await sanityClient.fetch(`*[_type == "home"][0]`);
-const h = {
-  ...home,
-  ...b,
-  hero: { ...home.hero, ...b.hero },
-  closing: { ...home.closing, ...b.closing },
-  faq: { ...home.faq, items: home.faq.items.map((i) => ({ ...i, a: b.faqAnswers[i.q] ?? i.a })) },
-};
+import seed from '../content/edicion.json';
+import { mergeEdicion } from '../lib/edicion';
+// Variante B (centrada en edición): doc `home` + lo propio del doc `edicion`. Sin doc en Sanity, la semilla.
+const { home, b } = await sanityClient.fetch(`{ "home": *[_id == "home"][0], "b": *[_id == "edicion"][0] }`);
 ---
-<Landing h={h} variant="b" />
+<Landing h={mergeEdicion(home, b ?? seed)} variant="b" />

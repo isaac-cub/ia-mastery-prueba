@@ -4,6 +4,7 @@ import { usePresentationNavigate, usePresentationParams } from 'sanity/presentat
 const PAGES = [
   { label: 'Landing AI Mastery', href: '/preview', type: 'home', id: 'home' },
   { label: 'Página de llamada', href: '/preview/llamada', type: 'llamada', id: 'llamada' },
+  { label: 'Landing Edición', href: '/preview/edicion', type: 'edicion', id: 'edicion' },
 ]
 
 // Panel izquierdo de Presentation: al pulsar, abre esa vista previa y, al lado, su documento.

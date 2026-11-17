@@ -564,4 +564,45 @@ export const llamadaType = defineType({
   preview: { prepare: () => ({ title: 'Página de llamada (Content Accelerator)' }) },
 })
 
-export const schemaTypes = [homeType, llamadaType]
+// Variante de edición (iamastery.store/edicion/): solo lo que cambia respecto a la
+// Landing principal. Todo lo demás (tarjetas, clases, precio, testimonios…) sale de ella.
+const INHERIT = 'Vacío = se usa el de la Landing AI Mastery.'
+export const edicionType = defineType({
+  name: 'edicion',
+  title: 'Landing Edición (/edicion/)',
+  type: 'document',
+  description: 'Solo lo propio de /edicion/. El resto de secciones se edita en «Landing AI Mastery» y cambia en las dos páginas.',
+  fields: [
+    S('seoTitle', 'SEO: título', { description: INHERIT }),
+    T('seoDescription', 'SEO: descripción', { description: INHERIT }),
+    section('hero', 'Cabecera', [
+      S('badge', 'Etiqueta (junto a «Actualizado…»)', { description: INHERIT }),
+      S('h1Line1', 'Titular: línea 1', { description: INHERIT }),
+      S('h1Highlight', 'Titular: parte resaltada', { description: INHERIT }),
+      S('h1Line3', 'Titular: final', { description: INHERIT }),
+      T('lead', 'Subtítulo', { description: INHERIT }),
+      S('socialProofText', 'Texto junto al nº de alumnos', { description: INHERIT }),
+    ]),
+    section('comparativa', 'Comparativa sin/con edición (cabecera)', [
+      VID('video', 'Vídeo de la comparativa'),
+      S('beforeLabel', 'Etiqueta «sin»'), S('afterLabel', 'Etiqueta «con»'), S('hint', 'Texto bajo la comparativa'),
+    ]),
+    section('estilos', 'Estilos pre-creados', [
+      S('heading', 'Título'), T('text', 'Texto'), VID('video', 'Vídeo'),
+    ]),
+    defineField({
+      name: 'faqAnswers', title: 'FAQ: respuestas distintas en /edicion/', type: 'array',
+      description: 'La pregunta tiene que ser IDÉNTICA a la de la Landing AI Mastery. Las demás preguntas salen con su respuesta normal.',
+      of: [defineArrayMember({
+        type: 'object', name: 'faqAnswer',
+        fields: [S('q', 'Pregunta'), T('a', 'Respuesta en /edicion/')],
+        preview: { select: { title: 'q', subtitle: 'a' } },
+      })],
+    }),
+    section('closing', 'Cierre', [S('note', 'Texto pequeño bajo el botón', { description: INHERIT })]),
+    T('brandNote', 'Aviso de marcas (pie de página)'),
+  ],
+  preview: { prepare: () => ({ title: 'Landing Edición (/edicion/)' }) },
+})
+
+export const schemaTypes = [homeType, llamadaType, edicionType]

@@ -1,0 +1,9 @@
+---
+import { sanityClient } from 'sanity:client';
+import Landing from '../../components/Landing.astro';
+import seed from '../../content/edicion.json';
+import { mergeEdicion } from '../../lib/edicion';
+// Ruta SOLO para el Studio (Presentation): stega + overlays de clic-en-texto.
+const { home, b } = await sanityClient.fetch(`{ "home": *[_id == "home"][0], "b": *[_id == "edicion"][0] }`, {}, { stega: true });
+---
+<Landing h={mergeEdicion(home, b ?? seed)} variant="b" preview />

@@ -17,6 +17,10 @@ const singleton = (S: any) =>
         .title('Página de llamada (Content Accelerator)')
         .id('llamada')
         .child(S.document().schemaType('llamada').documentId('llamada')),
+      S.listItem()
+        .title('Landing Edición (/edicion/)')
+        .id('edicion')
+        .child(S.document().schemaType('edicion').documentId('edicion')),
     ])
 
 export default defineConfig({
@@ -35,6 +39,7 @@ export default defineConfig({
         mainDocuments: defineDocuments([
           { route: ['/preview', '/preview/'], filter: `_id == "home"` },
           { route: ['/preview/llamada', '/preview/llamada/'], filter: `_id == "llamada"` },
+          { route: ['/preview/edicion', '/preview/edicion/'], filter: `_id == "edicion"` },
         ]),
         locations: {
           home: defineLocations({
@@ -45,6 +50,10 @@ export default defineConfig({
             locations: [{ title: 'Página de llamada', href: '/preview/llamada' }],
             resolve: () => ({ locations: [{ title: 'Página de llamada', href: '/preview/llamada' }] }),
           }),
+          edicion: defineLocations({
+            locations: [{ title: 'Landing Edición', href: '/preview/edicion' }],
+            resolve: () => ({ locations: [{ title: 'Landing Edición', href: '/preview/edicion' }] }),
+          }),
         },
       },
     }),
@@ -53,12 +62,12 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     // Sin plantillas de "crear nuevo" para el singleton.
-    templates: (prev) => prev.filter((t) => !['home', 'llamada'].includes(t.schemaType)),
+    templates: (prev) => prev.filter((t) => !['home', 'llamada', 'edicion'].includes(t.schemaType)),
   },
   document: {
     // Oculta duplicar / borrar / despublicar en el singleton.
     actions: (prev, { schemaType }) =>
-      ['home', 'llamada'].includes(schemaType)
+      ['home', 'llamada', 'edicion'].includes(schemaType)
         ? prev.filter(({ action }) =>
             ['publish', 'discardChanges', 'restore'].includes(action as string),
           )
