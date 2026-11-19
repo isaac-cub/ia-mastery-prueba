@@ -26,6 +26,8 @@ export default defineConfig({
             'seoTitle', 'seoDescription', 'type',
             // /llamada/: enlaces, IDs de vídeo, refs de imagen y la aguja del split del título.
             'calendly', 'url', 'video', 'asset', 'titleHighlight',
+            // Legales: la ruta y la etiqueta del bloque (h2/li/p) se comparan en el código.
+            'slug', 'tag',
           ])
           return !props.sourcePath.some((seg) => typeof seg === 'string' && skip.has(seg))
         },

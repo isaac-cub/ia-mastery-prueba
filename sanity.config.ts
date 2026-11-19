@@ -40,6 +40,7 @@ export default defineConfig({
           { route: ['/preview', '/preview/'], filter: `_id == "home"` },
           { route: ['/preview/llamada', '/preview/llamada/'], filter: `_id == "llamada"` },
           { route: ['/preview/edicion', '/preview/edicion/'], filter: `_id == "edicion"` },
+          { route: ['/preview/legal/:slug', '/preview/legal/:slug/'], filter: `_id == "home"` },
         ]),
         locations: {
           home: defineLocations({

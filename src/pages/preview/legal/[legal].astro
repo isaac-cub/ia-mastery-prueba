@@ -1,0 +1,14 @@
+---
+import { sanityClient } from 'sanity:client';
+import LegalPage from '../../../components/LegalPage.astro';
+// Ruta SOLO para el Studio (Presentation): la legal con stega + overlays de clic-en-texto.
+
+export async function getStaticPaths() {
+  const slugs = (await sanityClient.fetch(`*[_type == "home"][0].legal[].slug`)) ?? [];
+  return slugs.filter(Boolean).map((legal: string) => ({ params: { legal } }));
+}
+
+const { legal } = Astro.params;
+const p = await sanityClient.fetch(`*[_type == "home"][0].legal[slug == $legal][0]`, { legal }, { stega: true });
+---
+<LegalPage p={p} preview />

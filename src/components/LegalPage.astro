@@ -1,0 +1,54 @@
+---
+import '../styles/tailwind.css';
+import { VisualEditing } from '@sanity/astro/visual-editing';
+// Maqueta de una página legal. `preview` = dentro del Studio (Presentation): noindex + clic-en-texto.
+const { p, preview = false } = Astro.props;
+const site = Astro.site?.href?.replace(/\/$/, '') ?? 'https://iamastery.store';
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{p.title} | AI Mastery</title>
+<meta name="description" content={`${p.title} de AI Mastery (DIEGONXTGEN LLC).`} />
+<link rel="canonical" href={`${site}/${p.slug}/`} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<meta name="theme-color" content="#0052CC" />
+{preview && <meta name="robots" content="noindex, nofollow" />}
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+<header class="border-b border-ink/10">
+  <nav class="max-w-3xl mx-auto px-5 h-16 flex items-center">
+    <a href="/" class="font-display font-extrabold text-xl tracking-tight">AI<span class="text-brand">Mastery</span></a>
+  </nav>
+</header>
+<main class="max-w-3xl mx-auto px-5 py-12 sm:py-16">
+  <a href="/" class="text-sm text-ink/55 hover:text-ink transition">← Volver a AI Mastery</a>
+  <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mt-6 text-balance">{p.h1}</h1>
+  {p.updated && <p class="mt-3 text-sm text-ink/50">{p.updated}</p>}
+  <div class="mt-10 border-t border-ink/10 pt-10">
+    {(p.blocks ?? []).map((b: any) =>
+      b.tag === 'h2' ? (
+        <h2 class="font-display font-bold text-xl mt-10 first:mt-0 leading-snug">{b.text}</h2>
+      ) : b.tag === 'li' ? (
+        <p class="mt-2.5 flex gap-3 whitespace-pre-line text-[15px] leading-relaxed text-ink/75">
+          <span class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+          <span>{b.text}</span>
+        </p>
+      ) : (
+        <p class="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-ink/75">{b.text}</p>
+      )
+    )}
+  </div>
+</main>
+<footer class="bg-ink text-white/50 border-t border-white/10">
+  <div class="max-w-3xl mx-auto px-5 py-8 flex flex-wrap justify-between gap-4 text-sm">
+    <a href="/" class="font-display font-extrabold text-white text-lg">AI<span class="text-brand-bright">Mastery</span></a>
+    <div class="text-xs self-center">© {new Date().getFullYear()} DIEGONXTGEN LLC</div>
+  </div>
+</footer>
+{preview && <VisualEditing enabled={true} zIndex={1000} />}
+</body>
+</html>
