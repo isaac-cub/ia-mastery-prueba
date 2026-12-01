@@ -66,6 +66,37 @@ const AI_LOGOS = [
   { k: 'gpt', bg: 'background:#0d0d0d', fill: '#fff', d: 'M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z' },
   { k: 'gemini', bg: 'background:#fff', fill: 'url(#gem-g2)', d: 'M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81' },
 ];
+// Variante B v2 (provisional, pasar a Sanity al aprobar)
+const dolor = {
+  eyebrow: 'Si editas tus vídeos a mano',
+  heading: 'Editar te está comiendo',
+  highlight: 'la semana',
+  lead: 'Grabar es lo fácil. Lo que de verdad cuesta es todo lo que viene después: cortes, subtítulos, zooms, música, efectos… uno a uno.',
+  cards: [
+    { tag: 'Horas', title: 'Cada vídeo, una tarde perdida', text: 'Te pasas más tiempo en el timeline que creando.' },
+    { tag: 'Programas', title: 'Premiere y After Effects no son para ti', text: 'Y no tienes que aprenderlos: la IA hace la parte técnica.' },
+    { tag: 'Dinero', title: 'Un editor sale caro', text: 'Y tarda días en devolverte cada vídeo.' },
+    { tag: 'Constancia', title: 'Publicas menos de lo que quieres', text: 'Porque la edición se convierte en tu cuello de botella.' },
+  ],
+};
+const pasos = {
+  eyebrow: 'Así de simple',
+  heading: 'Edita con IA en 3 pasos',
+  steps: [
+    { n: '1', title: 'Graba como siempre', text: 'Con el móvil, sin focos ni estudio.' },
+    { n: '2', title: 'Pásaselo a tu IA', text: 'Con nuestros prompts y estilos pre-creados, en tu Claude, ChatGPT o Gemini.' },
+    { n: '3', title: 'Publica', text: 'Vídeo con look profesional en minutos, sin tocar el timeline.' },
+  ],
+};
+const academia = {
+  eyebrow: 'Y además',
+  heading: 'Una academia completa de IA, sin suscripciones',
+  items: [
+    { title: 'Pago por uso', text: 'Crea vídeo e imagen con los mejores modelos por céntimos, o gratis.' },
+    { title: 'Pago único', text: 'Pagas una vez y es tuya de por vida, con actualizaciones incluidas.' },
+    { title: 'Ofertas cada semana', text: 'Te avisamos de cada crédito gratis y descuento antes de que caduque.' },
+  ],
+};
 // Novedades: lo que no esté rellenado en Sanity cae a este texto.
 const nv = h.novedades ?? {};
 const nov = {
@@ -334,24 +365,24 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
   </div>
 </section>
 
-<!-- 1b · NOVEDADES (FOMO) -->
+<!-- 1b · NOVEDADES (FOMO) / en B: dolores + edición -->
+{isB ? (
+<>
 <section class="relative -mt-4 md:-mt-10">
   <div class="max-w-6xl mx-auto px-5 pb-14 md:pb-20">
     <div class="reveal max-w-2xl">
-      <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{nov.eyebrow}</span>
+      <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{dolor.eyebrow}</span>
       <h2 class="font-display font-extrabold text-[clamp(1.6rem,3.2vw,2.2rem)] leading-[1.1] mt-3">
-        {nov.heading} <span class="scribble text-brand">{nov.highlight}<svg viewBox="0 0 200 16" fill="none" preserveAspectRatio="none"><path d="M4 10C46 4 146 4 196 9" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/></svg></span>
+        {dolor.heading} <span class="scribble text-brand">{dolor.highlight}<svg viewBox="0 0 200 16" fill="none" preserveAspectRatio="none"><path d="M4 10C46 4 146 4 196 9" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/></svg></span>
       </h2>
-      <p class="mt-6 text-ink/60 leading-relaxed max-w-xl">{nov.lead}</p>
+      <p class="mt-6 text-ink/60 leading-relaxed max-w-xl">{dolor.lead}</p>
     </div>
-
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
-      {nov.cards.map((c, i) => (
+      {dolor.cards.map((c, i) => (
         <div class="reveal" style={`transition-delay:${i * 70}ms`}>
           <article class="h-full bg-white rounded-2xl p-4 sm:p-5 ring-1 ring-ink/5 card-glow">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink/45"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Nuevo</span>
-            <p class="font-display font-extrabold text-brand text-[clamp(1.6rem,3.2vw,2.1rem)] leading-none tracking-tight mt-3">{c.tag}</p>
-            <h3 class="font-display font-bold text-[15px] sm:text-base leading-snug mt-2">{c.title}</h3>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-red-500/80"><span class="text-red-500">✖</span>{c.tag}</span>
+            <h3 class="font-display font-bold text-[15px] sm:text-base leading-snug mt-2.5">{c.title}</h3>
             <p class="text-ink/55 text-[13px] sm:text-sm leading-snug mt-1">{c.text}</p>
           </article>
         </div>
@@ -375,10 +406,72 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
         </div>
       )}
     </div>
+    <p class="reveal mt-6 text-sm text-ink/55">Y dentro, además, te avisamos de cada crédito gratis y oferta de las plataformas de IA. <a href={nov.cta.href} class="font-semibold text-brand hover:text-brand-deep underline decoration-gold decoration-2 underline-offset-4">Quiero entrar →</a></p>
+  </div>
+</section>
+{/* 3b · VARIANTE B: edición con IA y estilos pre-creados, justo tras las tarjetas */}
+{isB && h.premiumEdit?.heading && <PremiumEdit d={h.premiumEdit} ratio={ar(h.premiumEdit.videoEmbed)} embedUrl={embed(h.premiumEdit.videoEmbed)} thumb={bunnyThumb(h.premiumEdit.videoEmbed)} />}
+
+{isB && h.estilos && (
+<section class="max-w-6xl mx-auto px-5 py-14 md:py-28 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+  <div class="reveal">
+    <h2 class="font-display font-extrabold text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.05]">{h.estilos.heading}</h2>
+    <p class="mt-3 text-lg text-ink/70">{h.estilos.text}</p>
+  </div>
+  <div class="reveal rounded-3xl overflow-hidden bg-white aspect-[4/3] card-glow">
+    <video class="vid w-full h-full object-cover" src={h.estilos.video} data-poster={h.estilos.video.replace('.mp4', '-poster.jpg')} muted loop playsinline preload="none"></video>
+  </div>
+</section>
+)}
+
+
+<section class="bg-white border-y border-ink/10">
+  <div class="max-w-6xl mx-auto px-5 py-14 md:py-24">
+    <div class="reveal text-center max-w-2xl mx-auto">
+      <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{pasos.eyebrow}</span>
+      <h2 class="font-display font-extrabold text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.05] mt-3">{pasos.heading}</h2>
+    </div>
+    <ol class="grid md:grid-cols-3 gap-4 mt-10">
+      {pasos.steps.map((st, i) => (
+        <li class="reveal bg-paper rounded-3xl p-6 border border-ink/8 flex gap-4 md:block" style={`transition-delay:${i * 80}ms`}>
+          <span class="shrink-0 w-11 h-11 rounded-full bg-brand text-white font-display font-extrabold text-lg grid place-items-center">{st.n}</span>
+          <div><h3 class="font-display font-bold text-lg md:mt-4">{st.title}</h3><p class="mt-1 text-ink/60 text-[15px] leading-relaxed">{st.text}</p></div>
+        </li>
+      ))}
+    </ol>
+    <div class="reveal text-center mt-10"><a href={h.hero.ctaPrimary.href} class="cta-glow inline-block bg-gold text-ink font-semibold px-8 py-4 rounded-full hover:bg-white transition">{h.hero.ctaPrimary.label}</a></div>
+  </div>
+</section>
+</>
+) : (
+<section class="relative -mt-4 md:-mt-10">
+  <div class="max-w-6xl mx-auto px-5 pb-14 md:pb-20">
+    <div class="reveal max-w-2xl">
+      <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{nov.eyebrow}</span>
+      <h2 class="font-display font-extrabold text-[clamp(1.6rem,3.2vw,2.2rem)] leading-[1.1] mt-3">
+        {nov.heading} <span class="scribble text-brand">{nov.highlight}<svg viewBox="0 0 200 16" fill="none" preserveAspectRatio="none"><path d="M4 10C46 4 146 4 196 9" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/></svg></span>
+      </h2>
+      <p class="mt-6 text-ink/60 leading-relaxed max-w-xl">{nov.lead}</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
+      {nov.cards.map((c, i) => (
+        <div class="reveal" style={`transition-delay:${i * 70}ms`}>
+          <article class="h-full bg-white rounded-2xl p-4 sm:p-5 ring-1 ring-ink/5 card-glow">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink/45"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Nuevo</span>
+            <p class="font-display font-extrabold text-brand text-[clamp(1.6rem,3.2vw,2.1rem)] leading-none tracking-tight mt-3">{c.tag}</p>
+            <h3 class="font-display font-bold text-[15px] sm:text-base leading-snug mt-2">{c.title}</h3>
+            <p class="text-ink/55 text-[13px] sm:text-sm leading-snug mt-1">{c.text}</p>
+          </article>
+        </div>
+      ))}
+    </div>
 
     <p class="reveal mt-6 text-sm text-ink/55">Las ofertas cambian cada semana. <a href={nov.cta.href} class="font-semibold text-brand hover:text-brand-deep underline decoration-gold decoration-2 underline-offset-4">{nov.cta.label} →</a></p>
   </div>
 </section>
+
+)}
 
 <!-- 2 · MARQUEE -->
 <div class="bg-ink text-white py-4 border-y border-white/5 overflow-hidden">
@@ -410,7 +503,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
     <p class="mt-5 text-lg text-ink/65 leading-relaxed">{h.programa.lead}</p>
   </div>
 
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+  <div class={`grid lg:grid-cols-3 mt-14 ${isB ? 'grid-cols-2 gap-3 sm:gap-5' : 'sm:grid-cols-2 gap-5'}`}>
     {h.programa.cards.map((card) => (
       <article class="reveal group bg-white rounded-3xl overflow-hidden card-glow hover:-translate-y-1 transition-transform duration-300 relative">
         {card.cornerTag && <span class="absolute top-3 right-3 z-10 bg-gold text-ink text-[10px] font-bold px-2.5 py-1 rounded-full rotate-3 shadow">{card.cornerTag}</span>}
@@ -420,9 +513,9 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
             : <video class="vid" src={vsrc(card)} data-poster={vposter(card)} muted loop playsinline preload="none"></video>}
           {card.badge && <span class="absolute bottom-3 left-3 text-white text-[11px] font-semibold bg-black/45 rounded-full px-2.5 py-1 backdrop-blur">{card.badge}</span>}
         </div>
-        <div class="p-5">
-          <h3 class="font-display font-bold text-lg">{card.title}</h3>
-          <p class="mt-1.5 text-ink/60 text-sm leading-relaxed">{card.text}</p>
+        <div class={isB ? 'p-3.5 sm:p-5' : 'p-5'}>
+          <h3 class={`font-display font-bold ${isB ? 'text-[15px] sm:text-lg leading-snug' : 'text-lg'}`}>{card.title}</h3>
+          <p class={`mt-1.5 text-ink/60 leading-relaxed ${isB ? 'hidden sm:block text-sm' : 'text-sm'}`}>{card.text}</p>
         </div>
       </article>
     ))}
@@ -443,22 +536,9 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 
 </section>
 
-{/* 3b · VARIANTE B: edición con IA y estilos pre-creados, justo tras las tarjetas */}
-{isB && h.premiumEdit?.heading && <PremiumEdit d={h.premiumEdit} ratio={ar(h.premiumEdit.videoEmbed)} embedUrl={embed(h.premiumEdit.videoEmbed)} thumb={bunnyThumb(h.premiumEdit.videoEmbed)} />}
-
-{isB && h.estilos && (
-<section class="max-w-6xl mx-auto px-5 py-14 md:py-28 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
-  <div class="reveal">
-    <h2 class="font-display font-extrabold text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.05]">{h.estilos.heading}</h2>
-    <p class="mt-3 text-lg text-ink/70">{h.estilos.text}</p>
-  </div>
-  <div class="reveal rounded-3xl overflow-hidden bg-white aspect-[4/3] card-glow">
-    <video class="vid w-full h-full object-cover" src={h.estilos.video} data-poster={h.estilos.video.replace('.mp4', '-poster.jpg')} muted loop playsinline preload="none"></video>
-  </div>
-</section>
-)}
-
 <!-- 4 · CLASE · AVATARES REALISTAS -->
+{!isB && (
+<>
 <section class="bg-white border-y border-ink/10">
   <div class="max-w-6xl mx-auto px-5 py-14 md:py-28 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
     <div class="reveal">
@@ -487,6 +567,8 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
     </div>
   </div>
 </section>
+</>
+)}
 
 <!-- 5 · CLASE · ESPACIO DE GRABACIÓN -->
 <section class="max-w-6xl mx-auto px-5 py-14 md:py-28 grid md:grid-cols-2 gap-12 items-center">
@@ -550,6 +632,8 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 )}
 
 <!-- 5.3 · CLASE · CONVIÉRTETE EN CUALQUIER PERSONA (vídeo a la izquierda) -->
+{!isB && (
+<>
 {h.class04?.heading && (
 <section>
   <div class="max-w-6xl mx-auto px-5 pb-14 md:pb-28 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -583,7 +667,20 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 
 {/* «Clónate a ti mismo» cierra los beneficios */}
 <section class="max-w-6xl mx-auto px-5 pb-14 md:pb-28"><ClonHighlight {...clon} /></section>
-
+</>
+)}
+{isB && (
+<section class="max-w-6xl mx-auto px-5 pb-14 md:pb-24">
+  <div class="reveal rounded-3xl bg-white ring-1 ring-ink/5 card-glow p-6 sm:p-8">
+    <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">Y además aprendes</span>
+    <ul class="mt-4 grid sm:grid-cols-3 gap-3">
+      {[h.class02?.heading, h.class04?.heading, h.programa.highlight?.title].filter(Boolean).map((t) => (
+        <li class="flex gap-2.5 items-start bg-paper rounded-2xl p-4 border border-ink/8"><span class="text-brand font-bold">→</span><span class="font-display font-bold text-[15px] leading-snug" set:html={t}></span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+)}
 <!-- 5.5 · POR DENTRO -->
 <section id="por-dentro" class="bg-white border-y border-ink/10 overflow-hidden">
   <div class="max-w-6xl mx-auto px-5 py-14 md:py-28">
@@ -636,6 +733,8 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 </section>
 
 <!-- 6 · ENTRADA 01 -->
+{!isB && (
+<>
 <section class="bg-white border-y border-ink/10">
   <div class="max-w-read mx-auto px-5 py-14 md:py-28">
     <div class="reveal">
@@ -666,7 +765,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
   </div>
 </section>
 
-<!-- 7 · ENTRADA 02 -->
+{/* 7 · ENTRADA 02 */}
 <section class="max-w-read mx-auto px-5 py-14 md:py-28">
   <div class="reveal">
     <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{h.entry02.eyebrow}</span>
@@ -694,7 +793,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
   </div>
 </section>
 
-<!-- 8 · ENTRADA 03 -->
+{/* 8 · ENTRADA 03 */}
 <section class="bg-ink text-white grain relative overflow-hidden">
   <div class="mesh absolute inset-0 opacity-30"></div>
   <div class="max-w-6xl mx-auto px-5 py-14 md:py-28 relative">
@@ -719,7 +818,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
   </div>
 </section>
 
-<!-- 9 · MÉTRICAS -->
+{/* 9 · MÉTRICAS */}
 <section class="bg-brand text-white relative overflow-hidden grain">
   <div class="max-w-6xl mx-auto px-5 py-14 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x divide-white/15">
     {h.metrics.map((m) => (
@@ -727,7 +826,24 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
     ))}
   </div>
 </section>
-
+</>
+)}
+{isB && (
+<section class="bg-ink text-white grain relative overflow-hidden">
+  <div class="mesh absolute inset-0 opacity-30"></div>
+  <div class="max-w-6xl mx-auto px-5 py-14 md:py-24 relative">
+    <div class="reveal max-w-2xl">
+      <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase">{academia.eyebrow}</span>
+      <h2 class="font-display font-extrabold text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.05] mt-3">{academia.heading}</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4 mt-10">
+      {academia.items.map((it) => (
+        <div class="reveal rounded-3xl border border-white/10 bg-white/[.04] p-6"><p class="font-display font-bold text-gold text-lg">{it.title}</p><p class="mt-2 text-white/70 text-[15px] leading-relaxed">{it.text}</p></div>
+      ))}
+    </div>
+  </div>
+</section>
+)}
 <!-- 10 · LO QUE TE LLEVAS -->
 <section id="incluye" class="max-w-5xl mx-auto px-5 py-14 md:py-28">
   <div class="text-center max-w-2xl mx-auto reveal">
@@ -759,6 +875,8 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 </section>
 
 <!-- 12 · LO QUE NO ES -->
+{!isB && (
+<>
 <section class="max-w-5xl mx-auto px-5 py-14 md:py-28">
   <div class="max-w-2xl reveal">
     <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{h.notIs.eyebrow}</span>
@@ -774,6 +892,8 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
     <p class="text-lg leading-relaxed" set:html={h.notIs.isText}></p>
   </div>
 </section>
+</>
+)}
 
 <!-- 13 · TESTIMONIOS -->
 <section id="resultados" class="bg-white border-y border-ink/10 overflow-hidden">
@@ -927,8 +1047,8 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
         <li class={`reveal rounded-3xl border p-6 sm:p-7 flex flex-col ${m.hot ? 'border-gold/40 bg-gradient-to-br from-brand/20 to-transparent' : 'border-white/10 bg-white/[.03]'} ${i === h.curriculum.items.length - 1 && h.curriculum.items.length % 2 === 1 ? 'md:col-span-2' : ''}`}>
           {m.tag && <span class={`text-[11px] font-bold tracking-[0.18em] uppercase ${m.hot ? 'text-gold' : 'text-white/40'}`}>{m.tag}</span>}
           <h3 class="font-display font-bold text-xl leading-snug mt-2">{m.title}</h3>
-          <p class="mt-3 text-white/65 text-[15px] leading-relaxed">{m.text}</p>
-          {m.bullets && m.bullets.length > 0 && (
+          {!isB && <p class="mt-3 text-white/65 text-[15px] leading-relaxed">{m.text}</p>}
+          {!isB && m.bullets && m.bullets.length > 0 && (
             <ul class="mt-4 space-y-2">
               {m.bullets.map((b) => (
                 <li class="flex gap-2.5 text-[15px] text-white/70"><span class="text-gold font-bold">·</span><span>{b}</span></li>
