@@ -33,5 +33,10 @@
   "closing": {
     "note": "pago único · acceso de por vida"
   },
-  "brandNote": "AI Mastery no está afiliado a Anthropic ni a OpenAI. Claude es una marca de Anthropic y ChatGPT, de OpenAI. Requiere una suscripción propia a uno de los dos, que se paga aparte."
+  "brandNote": "AI Mastery no está afiliado a Anthropic, OpenAI ni Google. Claude es una marca de Anthropic, ChatGPT de OpenAI y Gemini de Google. Requiere una suscripción propia a uno de los tres, que se paga aparte.",
+  "novedadesWide": {
+    "tag": "Tu IA, tu editor",
+    "title": "Edita todos tus vídeos con tu Claude, ChatGPT o Gemini",
+    "text": "Con la suscripción que ya tienes. Le pasas tus vídeos, aplica nuestros estilos y te ahorras horas de edición manual en cada uno."
+  }
 }

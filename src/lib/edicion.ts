@@ -15,6 +15,7 @@ export function mergeEdicion(home: any, b: any) {
     closing: { ...home.closing, ...filled(b.closing) },
     comparativa: b.comparativa?.video ? b.comparativa : undefined,
     estilos: b.estilos?.video ? b.estilos : undefined,
+    novedadesWide: b.novedadesWide?.title ? b.novedadesWide : undefined,
     faq: { ...home.faq, items: home.faq.items.map((i: any) => ({ ...i, a: answers.get(stegaClean(i.q).trim()) ?? i.a })) },
   };
 }

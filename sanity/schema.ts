@@ -587,6 +587,9 @@ export const edicionType = defineType({
       VID('video', 'Vídeo de la comparativa'),
       S('beforeLabel', 'Etiqueta «sin»'), S('afterLabel', 'Etiqueta «con»'), S('hint', 'Texto bajo la comparativa'),
     ]),
+    section('novedadesWide', 'Novedades: tarjeta larga (bajo las 4 ofertas)', [
+      S('tag', 'Antetítulo'), S('title', 'Título (vacío = no sale)'), T('text', 'Texto'),
+    ]),
     section('estilos', 'Estilos pre-creados', [
       S('heading', 'Título'), T('text', 'Texto'), VID('video', 'Vídeo'),
     ]),
