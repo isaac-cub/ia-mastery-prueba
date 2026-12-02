@@ -41,7 +41,9 @@ const vratio: Record<string, number> = Object.fromEntries(await Promise.all(
     })));
 const ar = (u?: string) => (u && vratio[u]) || 16 / 9;
 // Ancho máximo de la tarjeta de las clases: cuanto más vertical, más estrecha (si no, no cabe en pantalla).
-const clipW = (u?: string) => u ? `max-width:${ar(u) < 0.7 ? 340 : 440}px` : undefined;
+// En B los clips verticales no pasan de VMAX px de alto para que no llenen la pantalla.
+const VMAX = 380;
+const clipW = (u?: string, fb?: number) => u ? `max-width:${isB ? Math.min(440, Math.round(VMAX * ar(u))) : ar(u) < 0.7 ? 340 : 440}px` : isB && fb ? `max-width:${Math.round(VMAX * fb)}px` : undefined;
 
 // Barra superior: si no hay bloque de escasez en Sanity, cae al aviso de siempre.
 const sc = {
@@ -87,6 +89,9 @@ const pasos = {
     { n: '2', title: 'Pásaselo a tu IA', text: 'Con nuestros prompts y estilos pre-creados, en tu Claude, ChatGPT o Gemini.' },
     { n: '3', title: 'Publica', text: 'Vídeo con look profesional en minutos, sin tocar el timeline.' },
   ],
+};
+const programaB = {
+  heading: 'En AI Mastery no solo aprendes <span class="text-brand">edición con IA.</span>',
 };
 const academia = {
   eyebrow: 'Y además',
@@ -239,6 +244,15 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
   .vid { width: 100%; height: 100%; object-fit: cover; display: block; }
   @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none} .marquee__track{animation:none} }
 </style>
+{isB && <style is:inline>
+  @media (max-width: 767px){
+    section.py-14{padding-top:2rem;padding-bottom:2rem}
+    section .py-14{padding-top:2rem;padding-bottom:2rem}
+    section.pb-14, section .pb-14{padding-bottom:2rem}
+    section .gap-12, section.gap-12, section .gap-10, section.gap-10{gap:1.75rem}
+    #programa .mt-14{margin-top:2rem}
+  }
+</style>}
 </head>
 <body class="font-sans antialiased pb-24 md:pb-0">
 
@@ -305,7 +319,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
         <ul class="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1 text-[13px] text-ink/60">
           <li><span class="text-brand font-bold">✓</span> Pago único</li>
           <li><span class="text-brand font-bold">✓</span> Acceso de por vida</li>
-          <li><span class="text-brand font-bold">✓</span> 7 días de garantía</li>
+          <li><span class="text-brand font-bold">✓</span> Actualizaciones incluidas</li>
         </ul>
       </div>
       ) : (
@@ -410,7 +424,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
   </div>
 </section>
 {/* 3b · VARIANTE B: edición con IA y estilos pre-creados, justo tras las tarjetas */}
-{isB && h.premiumEdit?.heading && <PremiumEdit d={h.premiumEdit} ratio={ar(h.premiumEdit.videoEmbed)} embedUrl={embed(h.premiumEdit.videoEmbed)} thumb={bunnyThumb(h.premiumEdit.videoEmbed)} />}
+{isB && h.premiumEdit?.heading && <PremiumEdit maxH={300} d={h.premiumEdit} ratio={ar(h.premiumEdit.videoEmbed)} embedUrl={embed(h.premiumEdit.videoEmbed)} thumb={bunnyThumb(h.premiumEdit.videoEmbed)} />}
 
 {isB && h.estilos && (
 <section class="max-w-6xl mx-auto px-5 py-14 md:py-28 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -499,7 +513,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 <section id="programa" class="max-w-6xl mx-auto px-5 py-14 md:py-28">
   <div class="max-w-2xl reveal">
     <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{h.programa.eyebrow}</span>
-    <h2 class="font-display font-extrabold text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.04] mt-4" set:html={h.programa.heading}></h2>
+    <h2 class="font-display font-extrabold text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.04] mt-4" set:html={isB ? programaB.heading : h.programa.heading}></h2>
     <p class="mt-5 text-lg text-ink/65 leading-relaxed">{h.programa.lead}</p>
   </div>
 
@@ -522,7 +536,13 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
   </div>
 
   {isB && (
-  <div class="reveal mt-14 max-w-4xl mx-auto relative rounded-[1.5rem] overflow-hidden card-glow ring-1 ring-ink/5 bg-ink aspect-video">
+  <div class="reveal mt-12 md:mt-16 text-center">
+    <h3 class="font-display font-extrabold text-[clamp(1.5rem,3vw,2.1rem)] leading-tight">El programa más en detalle</h3>
+    <p class="font-hand text-brand text-[1.7rem] leading-none mt-1.5 -rotate-2">Solo 4 minutos</p>
+  </div>
+  )}
+  {isB && (
+  <div class="reveal mt-6 max-w-4xl mx-auto relative rounded-[1.5rem] overflow-hidden card-glow ring-1 ring-ink/5 bg-ink aspect-video">
     <button type="button" class="vsl absolute inset-0 w-full h-full group/vsl" data-embed={embed(h.hero.videoEmbed)} aria-label="Reproducir el vídeo">
       {bunnyThumb(h.hero.videoEmbed) && <img src={bunnyThumb(h.hero.videoEmbed)} alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.remove()" />}
       <span class="absolute inset-0 grid place-items-center">
@@ -537,7 +557,6 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 </section>
 
 <!-- 4 · CLASE · AVATARES REALISTAS -->
-{!isB && (
 <>
 <section class="bg-white border-y border-ink/10">
   <div class="max-w-6xl mx-auto px-5 py-14 md:py-28 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -545,12 +564,12 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
       <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{h.class02.eyebrow}</span>
       <h2 class="font-display font-extrabold text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.05] mt-3">{h.class02.heading}</h2>
       <p class="mt-3 text-lg text-ink/70">{h.class02.lead}</p>
-      <p class="mt-4 text-ink/65 leading-relaxed">{h.class02.body}</p>
+      {!isB && <p class="mt-4 text-ink/65 leading-relaxed">{h.class02.body}</p>}
       <ul class="mt-6 space-y-2.5 text-[15px]">
         {h.class02.bullets.map((b) => <li class="flex gap-2.5"><span class="text-brand font-bold">→</span> {b}</li>)}
       </ul>
     </div>
-    <div class="relative reveal w-full max-w-[440px] mx-auto md:ml-auto md:mr-0" style={clipW(h.class02.videoEmbed)}>
+    <div class="relative reveal w-full max-w-[440px] mx-auto md:ml-auto md:mr-0" style={clipW(h.class02.videoEmbed, 4 / 3)}>
       <div class={`relative rounded-3xl overflow-hidden bg-ink card-glow ring-1 ring-ink/5 ${h.class02.videoEmbed ? '' : 'aspect-[4/3]'}`} style={h.class02.videoEmbed ? `aspect-ratio:${ar(h.class02.videoEmbed)}` : undefined}>
         {h.class02.videoEmbed
           ? <button type="button" class="vsl absolute inset-0 w-full h-full group/vsl" data-embed={embed(h.class02.videoEmbed)} aria-label="Reproducir el vídeo">
@@ -568,11 +587,10 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
   </div>
 </section>
 </>
-)}
 
 <!-- 5 · CLASE · ESPACIO DE GRABACIÓN -->
 <section class="max-w-6xl mx-auto px-5 py-14 md:py-28 grid md:grid-cols-2 gap-12 items-center">
-  <div class={`relative order-2 md:order-1 reveal ${h.class01.videoEmbed ? 'w-full max-w-[440px] mx-auto md:ml-0' : ''}`} style={clipW(h.class01.videoEmbed)}>
+  <div class={`relative order-2 md:order-1 reveal ${h.class01.videoEmbed ? 'w-full max-w-[440px] mx-auto md:ml-0' : ''}`} style={clipW(h.class01.videoEmbed, 4 / 3)}>
     <div class={`relative rounded-3xl overflow-hidden bg-ink card-glow ring-1 ring-ink/5 ${h.class01.videoEmbed ? '' : 'aspect-[4/3]'}`} style={h.class01.videoEmbed ? `aspect-ratio:${ar(h.class01.videoEmbed)}` : undefined}>
       {h.class01.videoEmbed
         ? <button type="button" class="vsl absolute inset-0 w-full h-full group/vsl" data-embed={embed(h.class01.videoEmbed)} aria-label="Reproducir el vídeo">
@@ -602,7 +620,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 {!isB && h.premiumEdit?.heading && <PremiumEdit d={h.premiumEdit} ratio={ar(h.premiumEdit.videoEmbed)} embedUrl={embed(h.premiumEdit.videoEmbed)} thumb={bunnyThumb(h.premiumEdit.videoEmbed)} />}
 
 <!-- 5.2 · CLASE · MOTION GRAPHICS CON IA (el clip es cuadrado, 1:1 siempre) -->
-{h.class03 && (
+{!isB && h.class03 && (
 <section class="max-w-6xl mx-auto px-5 py-14 md:py-28 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
     <div class="reveal">
       <span class="inline-flex w-max items-center bg-gold text-ink text-[11px] font-bold tracking-[0.15em] uppercase px-2.5 py-1 rounded-full">{h.class03.eyebrow}</span>
@@ -632,12 +650,11 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 )}
 
 <!-- 5.3 · CLASE · CONVIÉRTETE EN CUALQUIER PERSONA (vídeo a la izquierda) -->
-{!isB && (
 <>
 {h.class04?.heading && (
 <section>
   <div class="max-w-6xl mx-auto px-5 pb-14 md:pb-28 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
-    <div class="relative order-2 md:order-1 reveal w-full max-w-[440px] mx-auto md:ml-0" style={clipW(h.class04.videoEmbed)}>
+    <div class="relative order-2 md:order-1 reveal w-full max-w-[440px] mx-auto md:ml-0" style={clipW(h.class04.videoEmbed, 3 / 4)}>
       <div class={`relative rounded-3xl overflow-hidden bg-ink card-glow ring-1 ring-ink/5 ${h.class04.videoEmbed ? '' : 'aspect-[3/4]'}`} style={h.class04.videoEmbed ? `aspect-ratio:${ar(h.class04.videoEmbed)}` : undefined}>
         {h.class04.videoEmbed
           ? <button type="button" class="vsl absolute inset-0 w-full h-full group/vsl" data-embed={embed(h.class04.videoEmbed)} aria-label="Reproducir el vídeo">
@@ -656,7 +673,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
       {h.class04.eyebrow && <span class="inline-flex w-max items-center bg-gold text-ink text-[11px] font-bold tracking-[0.15em] uppercase px-2.5 py-1 rounded-full">{h.class04.eyebrow}</span>}
       <h2 class="font-display font-extrabold text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.05] mt-3">{h.class04.heading}</h2>
       {h.class04.lead && <p class="mt-3 text-lg text-ink/70">{h.class04.lead}</p>}
-      {h.class04.body && <p class="mt-4 text-ink/65 leading-relaxed">{h.class04.body}</p>}
+      {!isB && h.class04.body && <p class="mt-4 text-ink/65 leading-relaxed">{h.class04.body}</p>}
       {h.class04.bullets?.length > 0 && <ul class="mt-6 space-y-2.5 text-[15px]">
         {h.class04.bullets.map((b) => <li class="flex gap-2.5"><span class="text-brand font-bold">→</span> {b}</li>)}
       </ul>}
@@ -666,21 +683,8 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 )}
 
 {/* «Clónate a ti mismo» cierra los beneficios */}
-<section class="max-w-6xl mx-auto px-5 pb-14 md:pb-28"><ClonHighlight {...clon} /></section>
+<section class="max-w-6xl mx-auto px-5 pb-14 md:pb-28"><ClonHighlight {...clon} maxH={isB ? VMAX : undefined} /></section>
 </>
-)}
-{isB && (
-<section class="max-w-6xl mx-auto px-5 pb-14 md:pb-24">
-  <div class="reveal rounded-3xl bg-white ring-1 ring-ink/5 card-glow p-6 sm:p-8">
-    <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">Y además aprendes</span>
-    <ul class="mt-4 grid sm:grid-cols-3 gap-3">
-      {[h.class02?.heading, h.class04?.heading, h.programa.highlight?.title].filter(Boolean).map((t) => (
-        <li class="flex gap-2.5 items-start bg-paper rounded-2xl p-4 border border-ink/8"><span class="text-brand font-bold">→</span><span class="font-display font-bold text-[15px] leading-snug" set:html={t}></span></li>
-      ))}
-    </ul>
-  </div>
-</section>
-)}
 <!-- 5.5 · POR DENTRO -->
 <section id="por-dentro" class="bg-white border-y border-ink/10 overflow-hidden">
   <div class="max-w-6xl mx-auto px-5 py-14 md:py-28">

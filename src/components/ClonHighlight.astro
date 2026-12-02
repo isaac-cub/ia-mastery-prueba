@@ -1,5 +1,5 @@
 ---
-const { d, ratio, embedUrl, thumb, src, poster } = Astro.props;
+const { d, ratio, embedUrl, thumb, src, poster, maxH } = Astro.props;
 ---
 <article class={`reveal grid ${d.videoEmbed ? (ratio < 1 ? 'md:grid-cols-[1fr_auto]' : 'md:grid-cols-[1fr_1.35fr]') : 'md:grid-cols-[1.2fr_1fr]'} gap-0 bg-ink text-white rounded-3xl overflow-hidden card-glow`}>
   <div class="p-8 md:p-10 flex flex-col justify-center">
@@ -8,7 +8,7 @@ const { d, ratio, embedUrl, thumb, src, poster } = Astro.props;
     <p class="mt-3 text-white/70 leading-relaxed max-w-md">{d.text}</p>
   </div>
   {d.videoEmbed
-    ? <div class={`relative bg-black ${ratio < 1 ? 'md:w-[380px]' : 'md:self-center'}`} style={`aspect-ratio:${ratio}`}>
+    ? <div class={`relative bg-black ${maxH ? 'rounded-2xl overflow-hidden mx-auto mb-6 md:my-6 md:ml-0 md:mr-6 md:self-center' : ratio < 1 ? 'md:w-[380px]' : 'md:self-center'}`} style={`aspect-ratio:${ratio}${maxH ? `;width:${Math.round(maxH * ratio)}px;max-width:calc(100% - 3rem)` : ''}`}>
         <button type="button" class="vsl absolute inset-0 w-full h-full group/vsl" data-embed={embedUrl} aria-label="Reproducir el vídeo">
           {thumb && <img src={thumb} alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.remove()" />}
           <span class="absolute inset-0 grid place-items-center">
