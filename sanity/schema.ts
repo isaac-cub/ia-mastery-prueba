@@ -582,6 +582,7 @@ export const edicionType = defineType({
       S('h1Line3', 'Titular: final', { description: INHERIT }),
       T('lead', 'Subtítulo', { description: INHERIT }),
       S('socialProofText', 'Texto junto al nº de alumnos', { description: INHERIT }),
+      SL('checks', 'Checks bajo el nº de alumnos'),
     ]),
     section('comparativa', 'Comparativa sin/con edición (cabecera)', [
       VID('video', 'Vídeo de la comparativa'),
@@ -589,6 +590,23 @@ export const edicionType = defineType({
     ]),
     section('novedadesWide', 'Novedades: tarjeta larga (bajo las 4 ofertas)', [
       S('tag', 'Antetítulo'), S('title', 'Título (vacío = no sale)'), T('text', 'Texto'),
+    ]),
+    section('dolor', 'Dolores de edición (tras la cabecera)', [
+      S('eyebrow', 'Antetítulo'), S('heading', 'Título'), S('highlight', 'Título: parte subrayada'), T('lead', 'Texto'),
+      ITEMS('cards', 'Tarjetas de dolores', [S('title', 'Título'), S('tag', 'Etiqueta (con ✖)'), T('text', 'Texto')]),
+      T('note', 'Texto bajo las tarjetas'), S('noteLink', 'Enlace al final de ese texto'),
+    ]),
+    section('pasos', 'Edita con IA en 3 pasos', [
+      S('eyebrow', 'Antetítulo'), S('heading', 'Título'),
+      ITEMS('steps', 'Pasos (se numeran solos)', [S('title', 'Título'), T('text', 'Texto')]),
+    ]),
+    section('programa', 'El programa', [
+      T('heading', 'Título (HTML: <span class="text-brand">…</span> = azul)'),
+      S('videoTitle', 'Título sobre el vídeo del programa'), S('videoNote', 'Nota manuscrita bajo ese título'),
+    ]),
+    section('academia', 'Una academia completa de IA', [
+      S('eyebrow', 'Antetítulo'), S('heading', 'Título'),
+      ITEMS('items', 'Puntos', [S('title', 'Título'), T('text', 'Texto')]),
     ]),
     section('estilos', 'Estilos pre-creados', [
       S('heading', 'Título'), T('text', 'Texto'), VID('video', 'Vídeo'),

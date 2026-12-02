@@ -9,7 +9,12 @@
     "h1Highlight": "en minutos",
     "h1Line3": "con IA",
     "lead": "Todo tu contenido del mes, editado con look profesional en un día con IA. Aplica nuestros estilos pre-creados y domina la IA con nuestro método paso a paso.",
-    "socialProofText": "ya editan con IA"
+    "socialProofText": "ya editan con IA",
+    "checks": [
+      "Pago único",
+      "Acceso de por vida",
+      "Actualizaciones incluidas"
+    ]
   },
   "comparativa": {
     "video": "/assets/cmp.mp4",
@@ -38,5 +43,96 @@
     "tag": "Tu IA, tu editor",
     "title": "Edita todos tus vídeos con tu Claude, ChatGPT o Gemini",
     "text": "Con la suscripción que ya tienes. Le pasas tus vídeos, aplica nuestros estilos y te ahorras horas de edición manual en cada uno."
+  },
+  "dolor": {
+    "eyebrow": "Si editas tus vídeos a mano",
+    "heading": "Editar te está comiendo",
+    "highlight": "la semana",
+    "lead": "Grabar es lo fácil. Lo que de verdad cuesta es todo lo que viene después: cortes, subtítulos, zooms, música, efectos… uno a uno.",
+    "cards": [
+      {
+        "_key": "dolorCard0",
+        "_type": "dolorCard",
+        "tag": "Horas",
+        "title": "Cada vídeo, una tarde perdida",
+        "text": "Te pasas más tiempo en el timeline que creando."
+      },
+      {
+        "_key": "dolorCard1",
+        "_type": "dolorCard",
+        "tag": "Programas",
+        "title": "Premiere y After Effects no son para ti",
+        "text": "Y no tienes que aprenderlos: la IA hace la parte técnica."
+      },
+      {
+        "_key": "dolorCard2",
+        "_type": "dolorCard",
+        "tag": "Dinero",
+        "title": "Un editor sale caro",
+        "text": "Y tarda días en devolverte cada vídeo."
+      },
+      {
+        "_key": "dolorCard3",
+        "_type": "dolorCard",
+        "tag": "Constancia",
+        "title": "Publicas menos de lo que quieres",
+        "text": "Porque la edición se convierte en tu cuello de botella."
+      }
+    ],
+    "note": "Y dentro, además, te avisamos de cada crédito gratis y oferta de las plataformas de IA.",
+    "noteLink": "Quiero entrar →"
+  },
+  "pasos": {
+    "eyebrow": "Así de simple",
+    "heading": "Edita con IA en 3 pasos",
+    "steps": [
+      {
+        "_key": "paso0",
+        "_type": "paso",
+        "title": "Graba como siempre",
+        "text": "Con el móvil, sin focos ni estudio."
+      },
+      {
+        "_key": "paso1",
+        "_type": "paso",
+        "title": "Pásaselo a tu IA",
+        "text": "Con nuestros prompts y estilos pre-creados, en tu Claude, ChatGPT o Gemini."
+      },
+      {
+        "_key": "paso2",
+        "_type": "paso",
+        "title": "Publica",
+        "text": "Vídeo con look profesional en minutos, sin tocar el timeline."
+      }
+    ]
+  },
+  "programa": {
+    "heading": "En AI Mastery no solo aprendes <span class=\"text-brand\">edición con IA.</span>",
+    "videoTitle": "El programa más en detalle",
+    "videoNote": "Solo 4 minutos"
+  },
+  "academia": {
+    "eyebrow": "Y además",
+    "heading": "Una academia completa de IA, sin suscripciones",
+    "items": [
+      {
+        "_key": "academiaItem0",
+        "_type": "academiaItem",
+        "title": "Pago por uso",
+        "text": "Crea vídeo e imagen con los mejores modelos por céntimos, o gratis."
+      },
+      {
+        "_key": "academiaItem1",
+        "_type": "academiaItem",
+        "title": "Pago único",
+        "text": "Pagas una vez y es tuya de por vida, con actualizaciones incluidas."
+      },
+      {
+        "_key": "academiaItem2",
+        "_type": "academiaItem",
+        "title": "Ofertas cada semana",
+        "text": "Te avisamos de cada crédito gratis y descuento antes de que caduque."
+      }
+    ]
   }
 }

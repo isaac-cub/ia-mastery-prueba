@@ -68,40 +68,7 @@ const AI_LOGOS = [
   { k: 'gpt', bg: 'background:#0d0d0d', fill: '#fff', d: 'M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z' },
   { k: 'gemini', bg: 'background:#fff', fill: 'url(#gem-g2)', d: 'M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81' },
 ];
-// Variante B v2 (provisional, pasar a Sanity al aprobar)
-const dolor = {
-  eyebrow: 'Si editas tus vídeos a mano',
-  heading: 'Editar te está comiendo',
-  highlight: 'la semana',
-  lead: 'Grabar es lo fácil. Lo que de verdad cuesta es todo lo que viene después: cortes, subtítulos, zooms, música, efectos… uno a uno.',
-  cards: [
-    { tag: 'Horas', title: 'Cada vídeo, una tarde perdida', text: 'Te pasas más tiempo en el timeline que creando.' },
-    { tag: 'Programas', title: 'Premiere y After Effects no son para ti', text: 'Y no tienes que aprenderlos: la IA hace la parte técnica.' },
-    { tag: 'Dinero', title: 'Un editor sale caro', text: 'Y tarda días en devolverte cada vídeo.' },
-    { tag: 'Constancia', title: 'Publicas menos de lo que quieres', text: 'Porque la edición se convierte en tu cuello de botella.' },
-  ],
-};
-const pasos = {
-  eyebrow: 'Así de simple',
-  heading: 'Edita con IA en 3 pasos',
-  steps: [
-    { n: '1', title: 'Graba como siempre', text: 'Con el móvil, sin focos ni estudio.' },
-    { n: '2', title: 'Pásaselo a tu IA', text: 'Con nuestros prompts y estilos pre-creados, en tu Claude, ChatGPT o Gemini.' },
-    { n: '3', title: 'Publica', text: 'Vídeo con look profesional en minutos, sin tocar el timeline.' },
-  ],
-};
-const programaB = {
-  heading: 'En AI Mastery no solo aprendes <span class="text-brand">edición con IA.</span>',
-};
-const academia = {
-  eyebrow: 'Y además',
-  heading: 'Una academia completa de IA, sin suscripciones',
-  items: [
-    { title: 'Pago por uso', text: 'Crea vídeo e imagen con los mejores modelos por céntimos, o gratis.' },
-    { title: 'Pago único', text: 'Pagas una vez y es tuya de por vida, con actualizaciones incluidas.' },
-    { title: 'Ofertas cada semana', text: 'Te avisamos de cada crédito gratis y descuento antes de que caduque.' },
-  ],
-};
+const { dolor, pasos, academia, programaB } = h;
 // Novedades: lo que no esté rellenado en Sanity cae a este texto.
 const nv = h.novedades ?? {};
 const nov = {
@@ -317,9 +284,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
           <div class="leading-tight"><div class="font-bold">{h.hero.socialProofCount}</div><div class="text-ink/60">{h.hero.socialProofText}</div></div>
         </div>
         <ul class="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1 text-[13px] text-ink/60">
-          <li><span class="text-brand font-bold">✓</span> Pago único</li>
-          <li><span class="text-brand font-bold">✓</span> Acceso de por vida</li>
-          <li><span class="text-brand font-bold">✓</span> Actualizaciones incluidas</li>
+          {h.hero.checks.map((c) => <li><span class="text-brand font-bold">✓</span> {c}</li>)}
         </ul>
       </div>
       ) : (
@@ -420,7 +385,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
         </div>
       )}
     </div>
-    <p class="reveal mt-6 text-sm text-ink/55">Y dentro, además, te avisamos de cada crédito gratis y oferta de las plataformas de IA. <a href={nov.cta.href} class="font-semibold text-brand hover:text-brand-deep underline decoration-gold decoration-2 underline-offset-4">Quiero entrar →</a></p>
+    <p class="reveal mt-6 text-sm text-ink/55">{dolor.note} <a href={nov.cta.href} class="font-semibold text-brand hover:text-brand-deep underline decoration-gold decoration-2 underline-offset-4">{dolor.noteLink}</a></p>
   </div>
 </section>
 {/* 3b · VARIANTE B: edición con IA y estilos pre-creados, justo tras las tarjetas */}
@@ -448,7 +413,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
     <ol class="grid md:grid-cols-3 gap-4 mt-10">
       {pasos.steps.map((st, i) => (
         <li class="reveal bg-paper rounded-3xl p-6 border border-ink/8 flex gap-4 md:block" style={`transition-delay:${i * 80}ms`}>
-          <span class="shrink-0 w-11 h-11 rounded-full bg-brand text-white font-display font-extrabold text-lg grid place-items-center">{st.n}</span>
+          <span class="shrink-0 w-11 h-11 rounded-full bg-brand text-white font-display font-extrabold text-lg grid place-items-center">{i + 1}</span>
           <div><h3 class="font-display font-bold text-lg md:mt-4">{st.title}</h3><p class="mt-1 text-ink/60 text-[15px] leading-relaxed">{st.text}</p></div>
         </li>
       ))}
@@ -513,7 +478,7 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 <section id="programa" class="max-w-6xl mx-auto px-5 py-14 md:py-28">
   <div class="max-w-2xl reveal">
     <span class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{h.programa.eyebrow}</span>
-    <h2 class="font-display font-extrabold text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.04] mt-4" set:html={isB ? programaB.heading : h.programa.heading}></h2>
+    <h2 class="font-display font-extrabold text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.04] mt-4" set:html={h.programa.heading}></h2>
     <p class="mt-5 text-lg text-ink/65 leading-relaxed">{h.programa.lead}</p>
   </div>
 
@@ -537,8 +502,8 @@ const clon = { d: h.programa.highlight, ratio: ar(h.programa.highlight.videoEmbe
 
   {isB && (
   <div class="reveal mt-12 md:mt-16 text-center">
-    <h3 class="font-display font-extrabold text-[clamp(1.5rem,3vw,2.1rem)] leading-tight">El programa más en detalle</h3>
-    <p class="font-hand text-brand text-[1.7rem] leading-none mt-1.5 -rotate-2">Solo 4 minutos</p>
+    <h3 class="font-display font-extrabold text-[clamp(1.5rem,3vw,2.1rem)] leading-tight">{programaB.videoTitle}</h3>
+    <p class="font-hand text-brand text-[1.7rem] leading-none mt-1.5 -rotate-2">{programaB.videoNote}</p>
   </div>
   )}
   {isB && (
