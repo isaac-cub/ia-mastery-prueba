@@ -1,9 +1,8 @@
 ---
 import { sanityClient } from 'sanity:client';
 import Landing from '../components/Landing.astro';
-import seed from '../content/edicion.json';
-import { mergeEdicion } from '../lib/edicion';
-// Variante B (centrada en edición): doc `home` + lo propio del doc `edicion`. Sin doc en Sanity, la semilla.
-const { home, b } = await sanityClient.fetch(`{ "home": *[_id == "home"][0], "b": *[_id == "edicion"][0] }`);
+import { edicionView } from '../lib/edicion';
+// Variante B (centrada en edición): doc `edicion`, independiente de la principal.
+const d = await sanityClient.fetch(`*[_id == "edicion"][0]`);
 ---
-<Landing h={mergeEdicion(home, b ?? seed)} variant="b" />
+<Landing h={edicionView(d)} variant="b" />

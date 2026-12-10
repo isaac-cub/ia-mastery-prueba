@@ -59,6 +59,7 @@ export const homeType = defineType({
   name: 'home',
   title: 'Landing AI Mastery',
   type: 'document',
+  description: 'Solo la página principal (iamastery.store). /edicion/ tiene su propio documento, «Landing Edición»; las páginas legales de aquí sirven para las dos.',
   fields: [
     // SEO
     S('seoTitle', 'SEO · Título', { validation: (r: any) => r.required() }),
@@ -564,65 +565,64 @@ export const llamadaType = defineType({
   preview: { prepare: () => ({ title: 'Página de llamada (Content Accelerator)' }) },
 })
 
-// Variante de edición (iamastery.store/edicion/): solo lo que cambia respecto a la
-// Landing principal. Todo lo demás (tarjetas, clases, precio, testimonios…) sale de ella.
-const INHERIT = 'Vacío = se usa el de la Landing AI Mastery.'
-export const edicionType = defineType({
-  name: 'edicion',
-  title: 'Landing Edición (/edicion/)',
-  type: 'document',
-  description: 'Solo lo propio de /edicion/. El resto de secciones se edita en «Landing AI Mastery» y cambia en las dos páginas.',
-  fields: [
-    S('seoTitle', 'SEO: título', { description: INHERIT }),
-    T('seoDescription', 'SEO: descripción', { description: INHERIT }),
-    section('hero', 'Cabecera', [
-      S('badge', 'Etiqueta (junto a «Actualizado…»)', { description: INHERIT }),
-      S('h1Line1', 'Titular: línea 1', { description: INHERIT }),
-      S('h1Highlight', 'Titular: parte resaltada', { description: INHERIT }),
-      S('h1Line3', 'Titular: final', { description: INHERIT }),
-      T('lead', 'Subtítulo', { description: INHERIT }),
-      S('socialProofText', 'Texto junto al nº de alumnos', { description: INHERIT }),
-      SL('checks', 'Checks bajo el nº de alumnos'),
-    ]),
+// Variante de edición (iamastery.store/edicion/): doc completo e independiente de la Landing
+// principal (mismas secciones + las propias de /edicion/). Las páginas legales siguen en «Landing AI Mastery».
+const homeField = (n: string): any => (homeType as any).fields.find((f: any) => f.name === n)
+// Sección de la principal con subcampos añadidos y/o ocultos (los ocultos no salen en /edicion/).
+const variant = (n: string, extra: any[] = [], hide: string[] = []) => {
+  const f = homeField(n)
+  return { ...f, fields: [...f.fields.map((x: any) => (hide.includes(x.name) ? { ...x, hidden: true } : x)), ...extra] }
+}
+// Secciones de la principal que /edicion/ no muestra: se guardan pero no se enseñan en el Studio.
+const NOT_IN_B = ['entry01', 'entry02', 'entry03', 'metrics', 'class03', 'notIs']
+const bOnly: Record<string, any[]> = {
+  hero: [
     section('comparativa', 'Comparativa sin/con edición (cabecera)', [
       VID('video', 'Vídeo de la comparativa'),
       S('beforeLabel', 'Etiqueta «sin»'), S('afterLabel', 'Etiqueta «con»'), S('hint', 'Texto bajo la comparativa'),
     ]),
+  ],
+  novedades: [
     section('novedadesWide', 'Novedades: tarjeta larga (bajo las 4 ofertas)', [
       S('tag', 'Antetítulo'), S('title', 'Título (vacío = no sale)'), T('text', 'Texto'),
     ]),
-    section('dolor', 'Dolores de edición (tras la cabecera)', [
+    section('dolor', 'Dolores de edición (tras Novedades)', [
       S('eyebrow', 'Antetítulo'), S('heading', 'Título'), S('highlight', 'Título: parte subrayada'), T('lead', 'Texto'),
       ITEMS('cards', 'Tarjetas de dolores', [S('title', 'Título'), S('tag', 'Etiqueta (con ✖)'), T('text', 'Texto')]),
       T('note', 'Texto bajo las tarjetas'), S('noteLink', 'Enlace al final de ese texto'),
     ]),
+  ],
+  premiumEdit: [
+    section('estilos', 'Estilos pre-creados', [S('heading', 'Título'), T('text', 'Texto'), VID('video', 'Vídeo')]),
     section('pasos', 'Edita con IA en 3 pasos', [
       S('eyebrow', 'Antetítulo'), S('heading', 'Título'),
       ITEMS('steps', 'Pasos (se numeran solos)', [S('title', 'Título'), T('text', 'Texto')]),
     ]),
-    section('programa', 'El programa', [
-      T('heading', 'Título (HTML: <span class="text-brand">…</span> = azul)'),
-      S('videoTitle', 'Título sobre el vídeo del programa'), S('videoNote', 'Nota manuscrita bajo ese título'),
-    ]),
+  ],
+  inside: [
     section('academia', 'Una academia completa de IA', [
       S('eyebrow', 'Antetítulo'), S('heading', 'Título'),
       ITEMS('items', 'Puntos', [S('title', 'Título'), T('text', 'Texto')]),
     ]),
-    section('estilos', 'Estilos pre-creados', [
-      S('heading', 'Título'), T('text', 'Texto'), VID('video', 'Vídeo'),
-    ]),
-    defineField({
-      name: 'faqAnswers', title: 'FAQ: respuestas distintas en /edicion/', type: 'array',
-      description: 'La pregunta tiene que ser IDÉNTICA a la de la Landing AI Mastery. Las demás preguntas salen con su respuesta normal.',
-      of: [defineArrayMember({
-        type: 'object', name: 'faqAnswer',
-        fields: [S('q', 'Pregunta'), T('a', 'Respuesta en /edicion/')],
-        preview: { select: { title: 'q', subtitle: 'a' } },
-      })],
-    }),
-    section('closing', 'Cierre', [S('note', 'Texto pequeño bajo el botón', { description: INHERIT })]),
-    T('brandNote', 'Aviso de marcas (pie de página)'),
   ],
+  footer: [T('brandNote', 'Aviso de marcas (pie de página)')],
+}
+export const edicionType = defineType({
+  name: 'edicion',
+  title: 'Landing Edición (/edicion/)',
+  type: 'document',
+  description: 'Página completa de /edicion/. Lo que cambies aquí solo cambia /edicion/, no la Landing AI Mastery (y al revés). Ojo: el precio, los botones de pago y la fecha límite hay que cambiarlos en las dos.',
+  fields: (homeType as any).fields
+    .filter((f: any) => f.name !== 'legal')
+    .flatMap((f: any) => {
+      const base =
+        f.name === 'hero' ? variant('hero', [SL('checks', 'Checks bajo el nº de alumnos')], ['chipBefore', 'chipPrice', 'chipPriceUnit', 'chipNote', 'handNote', 'ctaSecondary'])
+        : f.name === 'programa' ? variant('programa', [S('videoTitle', 'Título sobre el vídeo del programa'), S('videoNote', 'Nota manuscrita bajo ese título')])
+        : f.name === 'class02' || f.name === 'class04' ? variant(f.name, [], ['body'])
+        : NOT_IN_B.includes(f.name) ? { ...f, hidden: true }
+        : f
+      return [base, ...(bOnly[f.name] ?? [])]
+    }),
   preview: { prepare: () => ({ title: 'Landing Edición (/edicion/)' }) },
 })
 
